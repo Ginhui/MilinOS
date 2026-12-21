@@ -8,7 +8,7 @@
 
 **[Download Milin Console 1.0 (APK)](https://github.com/Ginhui/MilinOS/releases/download/v1.0/MilinConsole.apk)** · [Installation and feedback](INSTALL.md#english) · [Releases](https://github.com/Ginhui/MilinOS/releases)
 
-> **1.0 Early Access** supports M367FC. The device check runs without root. The desktop needs KernelSU. Check Releases for availability and back up your files before testing.
+> **1.0 Early Access** currently supports the Xiaomi Pad 9 Pro Max (xiaomipad9promax) only. The device check runs without root. The desktop needs KernelSU. Check Releases for availability and back up your files before testing.
 
 [![The MilinOS desktop with the file manager, calendar and quick notes open](assets/screenshots/desktop.jpg)](assets/screenshots/desktop.jpg)
 

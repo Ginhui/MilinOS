@@ -8,7 +8,7 @@
 
 **[下载米粒控制台 1.0（APK）](https://github.com/Ginhui/MilinOS/releases/download/v1.0/MilinConsole.apk)** · [安装与反馈](INSTALL.md) · [查看发布版本](https://github.com/Ginhui/MilinOS/releases)
 
-> **1.0 先行版** 目前适配 M367FC。体检无需 Root，安装桌面需要 KernelSU。可下载的版本请看 Releases，试用前请先备份重要文件。
+> **1.0 先行版** 目前仅适配 小米平板 9 Pro Max（xiaomipad9promax）。体检无需 Root，安装桌面需要 KernelSU。可下载的版本请看 Releases，试用前请先备份重要文件。
 
 [![米粒桌面全景，文件管理器、日历和随手记同时打开](assets/screenshots/desktop.jpg)](assets/screenshots/desktop.jpg)
 

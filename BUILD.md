@@ -4,7 +4,7 @@
 
 ## 检查设备
 
-按 [体检说明](device-check/README.md) 准备 ADB，并在设备上允许 USB 调试。Windows 用户可运行 device-check/DeviceCheck.cmd。命令行用户可通过 ADB 运行 probe.sh。体检不需要 Root，结果只用于初筛。配置模板和 M367FC 示例用于记录适配结果。
+按 [体检说明](device-check/README.md) 准备 ADB，并在设备上允许 USB 调试。Windows 用户可运行 device-check/DeviceCheck.cmd。命令行用户可通过 ADB 运行 probe.sh。体检不需要 Root，结果只用于初筛。配置模板和 小米平板 9 Pro Max（xiaomipad9promax）的体检示例用于记录适配结果。
 
 ## 构建米粒输入
 
