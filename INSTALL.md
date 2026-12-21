@@ -5,8 +5,8 @@
 **适用设备为小米平板 M367FC，需要已配置的 KernelSU。** 首次体验前，请把重要文件备份到另一台设备。若已有米粒测试版，请先保留旧环境和数据，等候对应的迁移说明。
 
 1. 先运行 [MilinOS 设备体检工具](https://github.com/Ginhui/MilinOS/releases/tag/tools-v1.0)。体检无需 Root，通过仅代表符合已知条件。
-2. 在平板上预留至少 13 GB 空间，接通电源。安装正式发布的 `MilinConsole.apk` 并打开。若控制台显示需要更多空间，以实际提示为准。
-3. 在 KernelSU 中核对应用后授权。回到控制台，点「从 GitHub 下载安装包」。控制台会下载并校验约 3.08 GB 的文件，不用自行合并或解压。解包时进度可能停留较久，请保持供电和网络连接。
+2. 在平板上预留至少 13 GB 空间，接通电源。安装正式发布的 [MilinConsole.apk](https://github.com/Ginhui/MilinOS/releases/download/v1.0/MilinConsole.apk) 并打开。若控制台显示需要更多空间，以实际提示为准。
+3. 在 KernelSU 中核对应用后授权。回到控制台，点「从 GitHub 下载安装包」。控制台会下载并校验约 3.13 GB 的文件，不用自行合并或解压。解包时进度可能停留较久，请保持供电和网络连接。
 4. 安装后若停留在控制台，点「启动桌面」。离开前保存工作，再用「关闭桌面」结束桌面应用。控制台的中英文切换只改变控制台文字。
 
 **遇到问题**　签名或显示组件冲突时先停止安装，保留旧版和数据。请勿自行卸载组件或删除容器目录。反馈时写明机型、系统版本、停止在哪一步和错误提示。请遮住序列号、账户和个人路径。
@@ -24,8 +24,8 @@
 **This early release targets the Xiaomi M367FC with KernelSU already configured.** Back up important files to another device. If you have a test build, keep your installation and data until migration instructions are available.
 
 1. Run the [device check](https://github.com/Ginhui/MilinOS/releases/tag/tools-v1.0). It works without root. A pass confirms only the prerequisites it checks.
-2. Plug in the tablet and leave at least 13 GB free. Install the official `MilinConsole.apk` and open it. Follow the console if it asks for more space.
-3. Verify the app in KernelSU before granting root access. Return to the console and choose **Download from GitHub**. It downloads and verifies about 3.08 GB. You do not need to join or extract parts. Progress may pause during unpacking. Keep power and the network connected.
+2. Plug in the tablet and leave at least 13 GB free. Install the official [MilinConsole.apk](https://github.com/Ginhui/MilinOS/releases/download/v1.0/MilinConsole.apk) and open it. Follow the console if it asks for more space.
+3. Verify the app in KernelSU before granting root access. Return to the console and choose **Download from GitHub**. It downloads and verifies about 3.13 GB. You do not need to join or extract parts. Progress may pause during unpacking. Keep power and the network connected.
 4. If the console remains open after installation, tap **Start desktop**. Save your work before closing the desktop. Switching the console language changes only the console text.
 
 **Troubleshooting**　Stop if you see a signing or display component conflict. Keep the old installation and its data. Avoid uninstalling components or deleting container directories. Report your device model, OS version, the step that failed and the error. Remove serial numbers, account details and private paths.

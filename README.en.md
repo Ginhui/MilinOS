@@ -6,7 +6,7 @@
 
 [Check my tablet (guide in Chinese)](device-check/README.md) · [Browse the console source](console-android/) · [Build it yourself](BUILD.md) · [Support Jahua](SPONSORS.md) · [Afdian](https://ifdian.net/a/Jahua?tab=home) · [Xiaohongshu](https://www.xiaohongshu.com/user/profile/6724155b000000001d02e858)
 
-[Installation and feedback](INSTALL.md#english) · [Releases](https://github.com/Ginhui/MilinOS/releases)
+**[Download Milin Console 1.0 (APK)](https://github.com/Ginhui/MilinOS/releases/download/v1.0/MilinConsole.apk)** · [Installation and feedback](INSTALL.md#english) · [Releases](https://github.com/Ginhui/MilinOS/releases)
 
 > **1.0 Early Access** supports M367FC. The device check runs without root. The desktop needs KernelSU. Check Releases for availability and back up your files before testing.
 
@@ -81,4 +81,4 @@ Open an issue with your tablet model, Android version, the steps you took and wh
 
 [![Star history](https://raw.githubusercontent.com/Ginhui/MilinOS/star-history/chart.svg)](https://github.com/Ginhui/MilinOS/blob/star-history/stars.csv)
 
-The chart starts at launch and shows up to 30 days. Samples are taken every five minutes in UTC. Gaps indicate missing data. [CSV](https://github.com/Ginhui/MilinOS/blob/star-history/stars.csv)
+The chart and CSV show one observed Star count every 72 hours, starting December 21, 2026 (UTC). The chart covers the last 30 days. Missed samples are left blank. [CSV](https://github.com/Ginhui/MilinOS/blob/star-history/stars.csv)

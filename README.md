@@ -6,7 +6,7 @@
 
 [先检查我的平板](device-check/README.md) · [看看控制台源码](console-android/) · [自己编译](BUILD.md) · [支持朝花社](SPONSORS.md) · [爱发电](https://ifdian.net/a/Jahua?tab=home) · [小红书](https://www.xiaohongshu.com/user/profile/6724155b000000001d02e858)
 
-[安装与反馈](INSTALL.md) · [查看发布版本](https://github.com/Ginhui/MilinOS/releases)
+**[下载米粒控制台 1.0（APK）](https://github.com/Ginhui/MilinOS/releases/download/v1.0/MilinConsole.apk)** · [安装与反馈](INSTALL.md) · [查看发布版本](https://github.com/Ginhui/MilinOS/releases)
 
 > **1.0 先行版** 目前适配 M367FC。体检无需 Root，安装桌面需要 KernelSU。可下载的版本请看 Releases，试用前请先备份重要文件。
 
@@ -81,4 +81,4 @@
 
 [![Star 增长曲线](https://raw.githubusercontent.com/Ginhui/MilinOS/star-history/chart.svg)](https://github.com/Ginhui/MilinOS/blob/star-history/stars.csv)
 
-首日展示从发布起的记录，之后展示近 30 天。每 5 分钟采样一次，缺测时留空。时间为 UTC。 [CSV](https://github.com/Ginhui/MilinOS/blob/star-history/stars.csv)
+自 2026 年 12 月 21 日起，曲线和 CSV 每三天记录一次实际 Star 总数。曲线显示最近 30 天，时间为 UTC，缺测留空。 [CSV](https://github.com/Ginhui/MilinOS/blob/star-history/stars.csv)
