@@ -4,7 +4,7 @@
 
 **让安卓平板也能运行桌面版 Blender 和 Krita。**
 
-[先检查我的平板](device-check/README.md) · [看看控制台源码](console-android/) · [自己编译](BUILD.md) · [支持朝花社](SPONSORS.md) · [爱发电](https://ifdian.net/a/Jahua?tab=home) · [小红书](https://www.xiaohongshu.com/user/profile/6724155b000000001d02e858)
+[先检查我的平板](device-check/README.md) · [看看控制台源码](console-android/) · [自己编译](BUILD.md) · [支持朝花社](SPONSORS.md) · [爱发电](https://ifdian.net/a/Jahua?tab=home) · [小红书](https://www.xiaohongshu.com/user/profile/6724155b000000001d02e858) · [适配教程](porting/README.md)
 
 **[下载米粒控制台 1.0（APK）](https://github.com/Ginhui/MilinOS/releases/download/v1.0/MilinConsole.apk)** · [安装与反馈](INSTALL.md) · [查看发布版本](https://github.com/Ginhui/MilinOS/releases)
 
@@ -72,6 +72,10 @@
 跟着[构建指南](BUILD.md)可以编译控制台 APK。安装完整桌面还需要配套的发布清单和系统文件，源码压缩包不能直接当作安装包使用。
 
 ## 一起适配更多平板
+
+[下载机型适配 SDK（ZIP，48 KiB）](https://github.com/Ginhui/MilinOS/raw/refs/heads/main/porting/MilinOS-Port-SDK.zip) · [阅读适配教程](porting/README.md)
+
+想让米粒支持你的平板？先用 ADB 读取机型和固件信息，生成候选配置。已有可运行的 Linux 桌面时，还可以检查显示缓冲区共享和多指触控。生成配置不会改变安装器的支持范围。
 
 欢迎在 Issues 里告诉我们你的设备型号、安卓版本、操作步骤，以及在哪一步遇到了什么情况。如果附上截图或日志，请先遮住设备序列号、账号和私人文件名。
 

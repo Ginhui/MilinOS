@@ -4,7 +4,7 @@
 
 **Run the desktop versions of Blender and Krita on an Android tablet.**
 
-[Check my tablet (guide in Chinese)](device-check/README.md) · [Browse the console source](console-android/) · [Build it yourself](BUILD.md) · [Support Jahua](SPONSORS.md) · [Afdian](https://ifdian.net/a/Jahua?tab=home) · [Xiaohongshu](https://www.xiaohongshu.com/user/profile/6724155b000000001d02e858)
+[Check my tablet (guide in Chinese)](device-check/README.md) · [Browse the console source](console-android/) · [Build it yourself](BUILD.md) · [Support Jahua](SPONSORS.md) · [Afdian](https://ifdian.net/a/Jahua?tab=home) · [Xiaohongshu](https://www.xiaohongshu.com/user/profile/6724155b000000001d02e858) · [Porting guide](porting/README.en.md)
 
 **[Download Milin Console 1.0 (APK)](https://github.com/Ginhui/MilinOS/releases/download/v1.0/MilinConsole.apk)** · [Installation and feedback](INSTALL.md#english) · [Releases](https://github.com/Ginhui/MilinOS/releases)
 
@@ -72,6 +72,10 @@ The check runs without root access. Passing the initial check doesn't guarantee 
 The [build guide](BUILD.md) explains how to compile the console APK. Installing the full desktop also requires a matching release manifest and system files. The source archive alone can't install the desktop.
 
 ## Help us support more tablets
+
+[Download the porting SDK (ZIP, 48 KiB)](https://github.com/Ginhui/MilinOS/raw/refs/heads/main/porting/MilinOS-Port-SDK.zip) · [Read the porting guide](porting/README.en.md)
+
+Use ADB to identify your tablet and firmware, then generate a candidate profile. If you already have a working Linux desktop, you can also test shared display buffers and multi-touch input. Creating a profile does not change which devices the installer supports.
 
 Open an issue with your tablet model, Android version, the steps you took and what happened at each step. Please hide device serial numbers, account details and private filenames in screenshots or logs before posting.
 
