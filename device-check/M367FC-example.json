@@ -1,0 +1,51 @@
+{
+  "format": "milinos-device-profile-v1",
+  "status": "reference",
+  "identity": {
+    "model": "M367FC",
+    "device": "yingtian",
+    "soc": "O3",
+    "android": "17",
+    "os": "OS4.0",
+    "kernel": "6.18.21-android17-5-g805aa6adea19-abogki565292102-4k"
+  },
+  "display": {
+    "physical_width": 2272,
+    "physical_height": 3408,
+    "desktop_scale_percent": 200,
+    "output": "anland-1",
+    "modes": [
+      [
+        3408,
+        2272,
+        200
+      ],
+      [
+        2592,
+        1728,
+        150
+      ],
+      [
+        1728,
+        1152,
+        100
+      ]
+    ]
+  },
+  "graphics": {
+    "gpu": "Mali-G2-Ultra-NX MC16",
+    "backend": "KWin Anland",
+    "drm_node": "/dev/dri/card0",
+    "board_platform": "xring_o3_asic",
+    "egl": "mali",
+    "vulkan": "mali"
+  },
+  "verification": {
+    "android_probe": "passed",
+    "desktop_boot": "passed",
+    "pointer_and_touch": "untested",
+    "gles": "untested",
+    "vulkan": "untested",
+    "zero_copy": "untested"
+  }
+}

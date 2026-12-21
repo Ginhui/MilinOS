@@ -1,0 +1,35 @@
+{
+  "format": "milinos-device-profile-v1",
+  "status": "untested",
+  "identity": {
+    "model": null,
+    "device": null,
+    "soc": null,
+    "android": null,
+    "os": null,
+    "kernel": null
+  },
+  "display": {
+    "physical_width": null,
+    "physical_height": null,
+    "desktop_scale_percent": null,
+    "output": null,
+    "modes": []
+  },
+  "graphics": {
+    "gpu": null,
+    "backend": null,
+    "drm_node": null,
+    "board_platform": null,
+    "egl": null,
+    "vulkan": null
+  },
+  "verification": {
+    "android_probe": "untested",
+    "desktop_boot": "untested",
+    "pointer_and_touch": "untested",
+    "gles": "untested",
+    "vulkan": "untested",
+    "zero_copy": "untested"
+  }
+}
