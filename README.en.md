@@ -10,6 +10,8 @@
 
 > **1.0 Early Access** currently supports the Xiaomi Pad 9 Pro Max (xiaomipad9promax) only. The device check runs without root. The desktop needs KernelSU. Check Releases for availability and back up your files before testing.
 
+**You can now start porting MilinOS to other tablets.** [Download the public source and SDK](https://github.com/Ginhui/MilinOS/archive/refs/heads/main.zip) and follow the [AI-assisted porting guide](porting/README.en.md#ai-porting). Your coding assistant can compare devices, generate a candidate profile and draft a patch.
+
 [![The MilinOS desktop with the file manager, calendar and quick notes open](assets/screenshots/desktop.jpg)](assets/screenshots/desktop.jpg)
 
 *These screenshots come from our development tablet. Some of the apps shown are installed separately. Select any screenshot to see it at full size.*

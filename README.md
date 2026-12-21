@@ -10,6 +10,8 @@
 
 > **1.0 先行版** 目前仅适配 小米平板 9 Pro Max（xiaomipad9promax）。体检无需 Root，安装桌面需要 KernelSU。可下载的版本请看 Releases，试用前请先备份重要文件。
 
+**现在可以开始为其他平板适配米粒了。** [下载公开源码和适配 SDK](https://github.com/Ginhui/MilinOS/archive/refs/heads/main.zip)，按[教程把资料交给你的 AI](porting/README.md#ai-porting)，让它对比机型差异、生成候选配置并起草适配补丁。
+
 [![米粒桌面全景，文件管理器、日历和随手记同时打开](assets/screenshots/desktop.jpg)](assets/screenshots/desktop.jpg)
 
 *截图来自开发设备，图中应用不代表全部预装。点击任意截图可查看原图。*

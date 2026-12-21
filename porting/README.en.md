@@ -6,6 +6,18 @@ The SDK includes the Anland protocol headers used by the MilinOS desktop, a devi
 
 Verify the ZIP against SHA-256 `1a3e56ae86a58aae0bd620d7b6ee78a5b748f3b2db3bdd92e917f7dc334e4fc7`. Extract it and enter the `milin-sdk` directory.
 
+<a id="ai-porting"></a>
+
+## Start a port with your coding assistant
+
+1. [Download the public source ZIP](https://github.com/Ginhui/MilinOS/archive/refs/heads/main.zip) and extract it. Inside the project, extract `porting/MilinOS-Port-SDK.zip` as well. Open the project folder in your coding assistant so it can read both the source and the unpacked SDK.
+2. Follow the device identification steps below to generate `device.txt`. Remove any personal identifiers and share only the sanitized report and public files.
+3. Copy this prompt into your assistant.
+
+> Help me port MilinOS to the device described in device.txt. Read the porting guide, SDK headers, reference profile and console installer checks. List differences in ABI, firmware, graphics drivers and input handling. Flag missing data. If the device is eligible and unprofiled, generate and validate a candidate profile. Draft a patch for the public components and list changes that require maintainer support. Give me test commands, expected results and rollback steps. Keep installer checks intact and do not install anything.
+
+A profile match only confirms that the report matches the new entry. MilinOS 1.0 currently supports the Xiaomi Pad 9 Pro Max only. Verify GPU output, desktop startup and touch input on the target hardware before claiming support.
+
 ## 1. Identify the device
 
 Use a POSIX shell with ADB and Python 3.9 or later. Connect one authorized tablet. The probe reads device properties and the kernel version.
