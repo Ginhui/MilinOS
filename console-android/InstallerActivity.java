@@ -60,7 +60,7 @@ public final class InstallerActivity extends Activity {
     private final Handler main = new Handler(Looper.getMainLooper());
 
     private TextView deviceText, rootText, note, manifestText, payloadText, progressText;
-    private Button openKsu, recheck, choose, download, install;
+    private Button openKsu, recheck, choose, download, cloudShare, install;
     private boolean rootOk;
     private boolean checkingRoot;
     private boolean modelOk;
@@ -71,6 +71,7 @@ public final class InstallerActivity extends Activity {
     private boolean manifestReady;
     private boolean manifestConfigured;
     private Uri payloadUri;
+    private List<String> localVolumes;
     private String payloadName = "";
     private long payloadBytes = -1;
     private File payloadFile;
@@ -81,6 +82,7 @@ public final class InstallerActivity extends Activity {
     private String singlePayloadUrl = "";
     private final List<Part> parts = new ArrayList<>();
     private String manifestUrl;
+    private String cloudShareUrl;
     private String manifestBaseUrl;
     private String installRoot = "/";
     private StreamRelease streamRelease;
@@ -134,7 +136,7 @@ public final class InstallerActivity extends Activity {
         title.setTextColor(0xfff1f7ff);
         root.addView(title);
         language=action(ConsoleLanguage.english(this)?"Language   ·   简体中文":"控制台语言   ·   English",()->{
-            if(!busy && !checkingRoot && payloadUri==null && mirror==null) ConsoleLanguage.toggle(this);
+            if(!busy && !checkingRoot && payloadUri==null && localVolumes==null && mirror==null) ConsoleLanguage.toggle(this);
         });
         root.addView(language);
 
@@ -202,6 +204,7 @@ public final class InstallerActivity extends Activity {
                         try {
                             mirror = StreamRelease.httpsUrl(url.getText().toString().trim());
                             payloadUri = null;
+                            localVolumes = null;
                             updateManifestUi();
                             updateButtons();
                         } catch (IOException e) { progressText.setText(tr("请输入有效的 HTTPS 地址")); }
@@ -213,6 +216,16 @@ public final class InstallerActivity extends Activity {
             }
         });
         actions.addView(download);
+
+        cloudShare = action("打开 123 云盘下载页", () -> {
+            if (cloudShareUrl == null) return;
+            try {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(cloudShareUrl)));
+            } catch (android.content.ActivityNotFoundException e) {
+                progressText.setText(tr("找不到可打开下载页的浏览器"));
+            }
+        });
+        actions.addView(cloudShare);
 
         install = action("开始安装", this::runInstall);
         actions.addView(install);
@@ -294,12 +307,13 @@ public final class InstallerActivity extends Activity {
             manifestText.setText(tr("发布清单：版本 " + releaseVersion + " / 流式安装"));
             manifestText.setTextColor(0xffaec0da);
             download.setText(tr("使用 HTTPS 下载链接"));
-            choose.setText(tr("选择 U 盘或本机的 .milin 文件"));
-            install.setText(tr(payloadUri != null || (offlineOnly() && mirror == null) ? "一键安装并启动" : "下载、安装并启动"));
+            choose.setText(tr("选择 .milin 或本地分卷"));
+            install.setText(tr((payloadUri != null || localVolumes != null) || (offlineOnly() && mirror == null) ? "一键安装并启动" : "下载、安装并启动"));
             long free = getFilesDir().getUsableSpace();
             payloadText.setText(tr("可用 " + human(free) + "，需要 " + human(streamRelease.peakBytes)
                 + (free < streamRelease.peakBytes ? "，请先腾出空间" : "")
-                + (payloadUri != null ? "\n已选择文件，安装时将分块校验" :
+                + (localVolumes != null ? "\n已选中三个本地分卷，将按顺序校验安装" :
+                payloadUri != null ? "\n已选择文件，安装时将分块校验" :
                 mirror != null ? "\n已设置下载链接，将边下载边解包" : offlineOnly() ? "\n内测版，请选择 M367FC-1.0.milin，建议从 U 盘直接读取" : "\n将边下载边解包")));
             return;
         }
@@ -328,10 +342,12 @@ public final class InstallerActivity extends Activity {
         if (choose == null) return;
         choose.setVisibility(android.view.View.VISIBLE);
         download.setVisibility(android.view.View.VISIBLE);
-        language.setEnabled(!busy && !checkingRoot && payloadUri==null && mirror==null);
+        language.setEnabled(!busy && !checkingRoot && payloadUri==null && localVolumes==null && mirror==null);
+        cloudShare.setVisibility(cloudShareUrl == null ? android.view.View.GONE : android.view.View.VISIBLE);
+        cloudShare.setEnabled(!busy && !manifestLoading);
         choose.setEnabled(!busy);
         download.setEnabled(!busy && !manifestLoading && (manifestReady ? manifestConfigured : true));
-        install.setEnabled(!busy && !checkingRoot && rootOk && gpuOk && modelOk && abiOk && (streamRelease != null && (!offlineOnly() || payloadUri != null || mirror != null)
+        install.setEnabled(!busy && !checkingRoot && rootOk && gpuOk && modelOk && abiOk && (streamRelease != null && (!offlineOnly() || payloadUri != null || localVolumes != null || mirror != null)
             || (payloadVerified && payloadFile != null && payloadFile.isFile())));
         openKsu.setEnabled(!busy);
         recheck.setEnabled(!busy);
@@ -404,10 +420,18 @@ public final class InstallerActivity extends Activity {
                 selectedUrl = source;
             }
             final String baseUrl = selectedUrl;
+            String shareUrl = null;
             if (json != null && !json.isEmpty()) {
                 try {
                     JSONObject root = new JSONObject(json);
                     JSONObject payload = root.optJSONObject("payload");
+                    if (baseUrl == null) {
+                        try {
+                            shareUrl = StreamRelease.httpsUrl(root.optString("cloud_123_share_url", ""));
+                        } catch (IOException ignored) {
+                            // The optional download page does not affect GitHub installation.
+                        }
+                    }
                     if (payload == null) payload = new JSONObject();
                     JSONObject stream = root.optJSONObject("stream");
                     streamRelease = baseUrl == null && stream != null ? new StreamRelease(stream) : null;
@@ -444,7 +468,9 @@ public final class InstallerActivity extends Activity {
                 }
             }
             final String message = error;
+            final String sharePage = shareUrl;
             main.post(() -> {
+                cloudShareUrl = sharePage;
                 manifestLoading = false;
                 if (isFinishing() || isDestroyed()) return;
                 updateManifestUi();
@@ -587,17 +613,37 @@ public final class InstallerActivity extends Activity {
         Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         i.setType("*/*");
+        if (streamRelease != null && streamRelease.sizes.size() == 2) {
+            i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+            if (cloudShareUrl != null) {
+                progressText.setText(tr("网盘下载后，请在同一目录同时选中三个文件"));
+            }
+        }
         i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
         startActivityForResult(i, PICK_PAYLOAD);
     }
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if (request != PICK_PAYLOAD || result != RESULT_OK || data == null || data.getData() == null) return;
+        if (request != PICK_PAYLOAD || result != RESULT_OK || data == null || busy) return;
+        android.content.ClipData clip = data.getClipData();
+        if (clip != null && clip.getItemCount() > 1) {
+            selectLocalVolumes(clip);
+            return;
+        }
         Uri uri = data.getData();
+        if (uri == null && clip != null && clip.getItemCount() == 1) uri = clip.getItemAt(0).getUri();
+        if (uri == null) return;
         if (streamRelease != null) {
             if (!"content".equals(uri.getScheme()) || busy) return;
-            payloadUri = uri; mirror = null;
+            if (java.util.Arrays.asList("support.tar.gz", "rootfs.tar.gz.001", "rootfs.tar.gz.002")
+                    .contains(documentName(uri))) {
+                progressText.setText(tr("请同时选择三个分卷文件"));
+                return;
+            }
+            payloadUri = uri;
+            localVolumes = null;
+            mirror = null;
             updateManifestUi();
             updateButtons();
             return;
@@ -621,6 +667,50 @@ public final class InstallerActivity extends Activity {
         updatePayloadUi();
         updateButtons();
         importLocalPayload(uri);
+    }
+
+    private String documentName(Uri uri) {
+        try (Cursor cursor = getContentResolver().query(uri,
+                new String[]{OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (cursor != null && cursor.moveToFirst()) return cursor.getString(0);
+        } catch (RuntimeException ignored) { /* Unavailable or unsupported provider. */ }
+        return null;
+    }
+
+    private void selectLocalVolumes(android.content.ClipData clip) {
+        List<String> names = java.util.Arrays.asList(
+            "support.tar.gz", "rootfs.tar.gz.001", "rootfs.tar.gz.002");
+        List<String> selected = new ArrayList<>(java.util.Collections.nCopies(names.size(), null));
+        if (streamRelease != null && streamRelease.sizes.size() == 2 && clip.getItemCount() == names.size()) {
+            for (int i = 0; i < clip.getItemCount(); i++) {
+                Uri uri = clip.getItemAt(i).getUri();
+                if (uri == null || !"content".equals(uri.getScheme())) break;
+                int index = names.indexOf(documentName(uri));
+                if (index < 0 || selected.get(index) != null) break;
+                selected.set(index, uri.toString());
+            }
+            if (!selected.contains(null)) {
+                payloadUri = null;
+                mirror = null;
+                localVolumes = selected;
+                updateManifestUi();
+                updateButtons();
+                return;
+            }
+        }
+        progressText.setText(tr("请同时选择三个分卷文件"));
+    }
+
+    private InputStream openLocalVolumes(StreamRelease config, List<String> volumes) throws IOException {
+        List<Long> sizes = new ArrayList<>();
+        sizes.add(config.supportBytes);
+        sizes.addAll(config.sizes);
+        return new RootParts(volumes, sizes, config.supportBytes + config.rootBytes, 1,
+            (address, index, size) -> {
+                InputStream source = getContentResolver().openInputStream(Uri.parse(address));
+                if (source == null) throw new IOException("无法打开分卷 " + index);
+                return source;
+            });
     }
 
     private void importLocalPayload(Uri uri) {
@@ -857,11 +947,13 @@ public final class InstallerActivity extends Activity {
                         + "，当前可用 " + human(dir.getUsableSpace()));
                 }
                 support = File.createTempFile("stream-support-", ".tar.gz", dir);
-                if (payloadUri == null && mirror == null) {
+                if (payloadUri == null && localVolumes == null && mirror == null) {
                     downloadTo(config.supportUrl, support, config.supportBytes, config.supportSha, "安装部件");
                 } else {
                     if (mirror != null) {
                         local = RetryHttps.get(mirror, config.supportBytes + config.rootBytes);
+                    } else if (localVolumes != null) {
+                        local = openLocalVolumes(config, localVolumes);
                     } else local = getContentResolver().openInputStream(payloadUri);
                     if (local == null) throw new IOException("无法读取安装文件");
                     byte[] block = new byte[262144];

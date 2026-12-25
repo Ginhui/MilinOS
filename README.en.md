@@ -6,7 +6,9 @@
 
 [Check my tablet (guide in Chinese)](device-check/README.md) · [Browse the console source](console-android/) · [Build it yourself](BUILD.md) · [Support Jahua](SPONSORS.md) · [Afdian](https://ifdian.net/a/Jahua?tab=home) · [Xiaohongshu](https://www.xiaohongshu.com/user/profile/6724155b000000001d02e858) · [Porting guide](porting/README.en.md)
 
-**[Download Milin Console 1.0 (APK)](https://github.com/Ginhui/MilinOS/releases/download/v1.0/MilinConsole.apk)** · [Installation and feedback](INSTALL.md#english) · [Releases](https://github.com/Ginhui/MilinOS/releases)
+**[Download Milin Console 1.0.1 (APK)](https://github.com/Ginhui/MilinOS/releases/download/v1.0.1/MilinConsole.apk)** · [Installation and feedback](INSTALL.md#english) · [Releases](https://github.com/Ginhui/MilinOS/releases)
+
+**Console 1.0.1** fixes a black screen caused by DRM permissions and hides KWin title bars on maximized windows by default. If you use the official 1.0 console, save your work, close the desktop, install the APK over it and start the desktop again. No system download is needed.
 
 > **1.0 Early Access** currently supports the Xiaomi Pad 9 Pro Max (xiaomipad9promax) only. The device check runs without root. The desktop needs KernelSU. Check Releases for availability and back up your files before testing.
 

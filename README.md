@@ -6,7 +6,9 @@
 
 [先检查我的平板](device-check/README.md) · [看看控制台源码](console-android/) · [自己编译](BUILD.md) · [支持朝花社](SPONSORS.md) · [爱发电](https://ifdian.net/a/Jahua?tab=home) · [小红书](https://www.xiaohongshu.com/user/profile/6724155b000000001d02e858) · [适配教程](porting/README.md)
 
-**[下载米粒控制台 1.0（APK）](https://github.com/Ginhui/MilinOS/releases/download/v1.0/MilinConsole.apk)** · [安装与反馈](INSTALL.md) · [查看发布版本](https://github.com/Ginhui/MilinOS/releases)
+**[下载米粒控制台 1.0.1（APK）](https://github.com/Ginhui/MilinOS/releases/download/v1.0.1/MilinConsole.apk)** · [安装与反馈](INSTALL.md) · [查看发布版本](https://github.com/Ginhui/MilinOS/releases)
+
+**控制台 1.0.1** 修复部分新机因 DRM 权限导致的桌面黑屏，默认在窗口最大化时隐藏系统标题栏。已装正式版的用户请保存工作、关闭桌面、覆盖安装 APK，再点「启动桌面」。无需重下系统分卷。
 
 > **1.0 先行版** 目前仅适配 小米平板 9 Pro Max（xiaomipad9promax）。体检无需 Root，安装桌面需要 KernelSU。可下载的版本请看 Releases，试用前请先备份重要文件。
 

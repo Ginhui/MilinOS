@@ -739,6 +739,20 @@ public final class MainActivity extends Activity {
                 .setPositiveButton(tr("知道了"),null).show());
     }
 
+    // First boot and upgrades share this path. Read directly from the signed APK.
+    private String sessionUpdate() throws IOException {
+        StringBuilder body = new StringBuilder();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
+                getAssets().open("session-update.sh"), StandardCharsets.UTF_8))) {
+            String line;
+            while ((line = reader.readLine()) != null) body.append(line).append('\n');
+        }
+        return "if ! ready && ! pending && ! any; then\n" +
+            "sh -s <<'MILIN_SESSION_UPDATE'\n" + body +
+            "MILIN_SESSION_UPDATE\n" +
+            "if [ $? -ne 0 ]; then echo 'MilinOS session update failed'; exit 1; fi\nfi\n";
+    }
+
     private void setBusy(boolean value) {
         for (Button button : new Button[]{start, enter, stop, refresh, permission, health, language}) {
             button.setEnabled(!value);
@@ -759,7 +773,8 @@ public final class MainActivity extends Activity {
             long began = SystemClock.elapsedRealtime();
             try {
                 Process child = new ProcessBuilder("su", "-c",
-                    "cd " + BASE + " || exit 1; " + CHECK + command)
+                    "cd " + BASE + " || exit 1; " + CHECK +
+                    (operation == Operation.START ? sessionUpdate() : "") + command)
                     .redirectErrorStream(true).start();
                 StringBuilder output = new StringBuilder();
                 try (BufferedReader reader = new BufferedReader(new InputStreamReader(
