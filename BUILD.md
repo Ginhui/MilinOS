@@ -39,9 +39,9 @@ console-android/assets/milinos-install.sh 是由安装界面调用的 Android Sh
 控制台支持内嵌清单指定一个 support 文件和按顺序排列的多个 rootfs 分卷。每个分卷提供 HTTPS 地址和精确字节数，除最后一卷外都应在校验块边界结束。RootParts.java 按需逐卷打开响应，安装器逐块验证 SHA-256 后交给解包进程，结束前再验证整个 rootfs 的 SHA-256。仍支持原单地址清单和选择完整 .milin 文件。此源码仓库未提供内嵌清单或系统载荷。
 
 
-## v1.0 控制台复编
+## v1.0.1 控制台复编
 
-本版使用版本号 1.0 和版本代码 4。构建脚本自动编译同目录的所有 Java 文件。RetryHttps.java 负责 HTTPS 传输中断后的有限重试，续传时会核对服务器返回的字节范围。设备安装脚本只接受匹配内置 SHA-256 的显示组件，并在替换 Android 脚本时收紧写权限。
+本版使用版本号 1.0.1 和版本代码 5（配套系统载荷仍为 1.0）。构建脚本自动编译同目录的所有 Java 文件，并把 `assets/*.sh` 规范为 LF 后回读 APK 核对。RetryHttps.java 负责 HTTPS 传输中断后的有限重试，续传时会核对服务器返回的字节范围。设备安装脚本只接受匹配内置 SHA-256 的显示组件，并在替换 Android 脚本时收紧写权限。
 
 默认构建不包含下载清单。要对比指定发行版，请将该版本经过核验的 milin-release.json 原样放在 console-android/assets/，再运行上面的构建命令。请分别核对 APK 内的 classes.dex、安装脚本、清单和资源。签名和 ZIP 元数据可能导致整个 APK 的摘要不同。自行编译的 APK 不能直接覆盖使用其他证书的已安装版本。
 
